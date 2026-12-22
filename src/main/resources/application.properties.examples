@@ -1,5 +1,8 @@
 spring.application.name=restSpring
 
+# MVC
+spring.mvc.servlet.path="/api/v1/"
+
 # Server
 server.port=8080
 

@@ -24,4 +24,17 @@ public class StudentService {
 
         return studentRepository.save(newStudent);
     }
+
+    @Transactional
+    public StudentModel patch(Long id, StudentModel patchStudent){
+        StudentModel existing = studentRepository.findById(id).orElseThrow(
+                () -> new ErroValidacaoException("Estudante com o ID (" + id + ") não encontrado no sistema!")
+        );
+
+        if (patchStudent.getName() == null) {
+            throw new ErroValidacaoException("Nome do estudante não informado");
+        }
+
+        return studentRepository.save(patchStudent);
+    }
 }

@@ -1,7 +1,11 @@
 spring.application.name=restSpring
 
 # MVC
-spring.mvc.servlet.path="/api/v1/"
+#spring.mvc.servlet.path=/api/v1
+
+# Security
+#spring.security.user.name=your_user_name
+#spring.security.user.password=your_password
 
 # Server
 server.port=8080

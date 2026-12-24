@@ -1,7 +1,7 @@
 package com.course.restSpring.service;
 
+import com.course.restSpring.entity.Student;
 import com.course.restSpring.exceptions.ErroValidacaoException;
-import com.course.restSpring.model.StudentModel;
 import com.course.restSpring.repository.StudentRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -15,7 +15,7 @@ public class StudentService {
     }
 
     @Transactional
-    public StudentModel save(StudentModel newStudent){
+    public Student save(Student newStudent){
         if (newStudent.getName().isBlank()) {
             throw new ErroValidacaoException("Nome do estudante não informado");
         }
@@ -24,7 +24,7 @@ public class StudentService {
     }
 
     @Transactional
-    public StudentModel patch(Long id, StudentModel patchStudent){
+    public Student patch(Long id, Student patchStudent){
         if (!studentRepository.findById(id).isPresent()) 
             throw new ErroValidacaoException("Estudante com o ID (" + id + ") não encontrado no sistema!");
 

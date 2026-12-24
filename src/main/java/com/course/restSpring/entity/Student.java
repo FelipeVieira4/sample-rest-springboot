@@ -1,13 +1,13 @@
-package com.course.restSpring.model;
+package com.course.restSpring.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name="tbl_student")
-public class StudentModel {
+public class Student {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
 
     @Column(name = "name", nullable = false)

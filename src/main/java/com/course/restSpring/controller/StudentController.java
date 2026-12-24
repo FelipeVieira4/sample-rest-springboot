@@ -1,7 +1,7 @@
 package com.course.restSpring.controller;
 
+import com.course.restSpring.entity.Student;
 import com.course.restSpring.exceptions.ErroValidacaoException;
-import com.course.restSpring.model.StudentModel;
 import com.course.restSpring.repository.StudentRepository;
 import com.course.restSpring.service.StudentService;
 
@@ -26,7 +26,7 @@ public class StudentController {
     }
 
     @PostMapping("/save")
-    public ResponseEntity<StudentModel> saveNewStudent(@RequestBody @Valid StudentModel newStudent){
+    public ResponseEntity<Student> saveNewStudent(@RequestBody @Valid Student newStudent){
         if (newStudent.getId() != null){
             throw new ErroValidacaoException("Ao salvar novo estudante, não pode ter o ID informado!");
         }
@@ -37,20 +37,20 @@ public class StudentController {
     }
 
     @PatchMapping("/alter")
-    public ResponseEntity<StudentModel> alterStudent(@PathVariable Long id,
-                                                     @RequestBody @Valid StudentModel alterStudent){
+    public ResponseEntity<Student> alterStudent(@PathVariable Long id,
+                                                     @RequestBody @Valid Student alterStudent){
         var retAlterStudent = studentService.patch(id, alterStudent);
 
         return ResponseEntity.ok(retAlterStudent);
     }
 
     @GetMapping("/getList")
-    public ResponseEntity<List<StudentModel>> getListaStudents(){
+    public ResponseEntity<List<Student>> getListaStudents(){
         return ResponseEntity.ok(studentRepository.findAll());
     }
     
     @GetMapping("/get/{id}")
-    public ResponseEntity<StudentModel> getStudentsById(@PathVariable Long id){
+    public ResponseEntity<Student> getStudentsById(@PathVariable Long id){
         var student = studentRepository.findById(id).orElseThrow(
             () -> new ErroValidacaoException("Estudante com o ID (" + id + ") não encontrado no sistema!")
         );

@@ -34,4 +34,17 @@ public class StudentService {
 
         return studentRepository.save(patchStudent);
     }
+
+    @Transactional
+    public void delete(Long id){
+        if (id==null) 
+            throw new ErroValidacaoException("O ID (" + id + ") não encontrado no sistema!");
+
+        var studentDelete = studentRepository.findById(id).orElseThrow(
+                () -> new ErroValidacaoException("Estudante com o ID (" + id + ") não encontrado no sistema!")
+        );
+
+        studentRepository.delete(studentDelete);
+        return;
+    }
 }

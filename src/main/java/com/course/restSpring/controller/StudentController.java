@@ -5,6 +5,8 @@ import com.course.restSpring.model.StudentModel;
 import com.course.restSpring.repository.StudentRepository;
 import com.course.restSpring.service.StudentService;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -42,17 +44,24 @@ public class StudentController {
         return ResponseEntity.ok(retAlterStudent);
     }
 
-    @GetMapping("/obterLista")
-    public ResponseEntity<List<StudentModel>> obterListaStudents(){
+    @GetMapping("/getList")
+    public ResponseEntity<List<StudentModel>> getListaStudents(){
         return ResponseEntity.ok(studentRepository.findAll());
     }
     
-    @GetMapping("/obter/{id}")
-    public ResponseEntity<StudentModel> obterStudentsPorId(@PathVariable Long id){
+    @GetMapping("/get/{id}")
+    public ResponseEntity<StudentModel> getStudentsById(@PathVariable Long id){
         var student = studentRepository.findById(id).orElseThrow(
-                () -> new ErroValidacaoException("Estudante com o ID (" + id + ") não encontrado no sistema!")
+            () -> new ErroValidacaoException("Estudante com o ID (" + id + ") não encontrado no sistema!")
         );
 
         return ResponseEntity.ok(student);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<Void> deleteStudents(@PathVariable Long id){
+        studentService.delete(id);
+
+        return ResponseEntity.status(HttpStatusCode.valueOf(HttpStatus.OK.value())).build();
     }
 }
